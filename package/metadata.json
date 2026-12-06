@@ -1,0 +1,17 @@
+{
+    "KPackageStructure": "Plasma/Wallpaper",
+    "KPlugin": {
+        "Id": "local.wallpapermanip",
+        "Name": "Wallpaper Manip",
+        "Description": "A fun tool for manipulating/customizing/animating your desktop wallpaper in various ways :3",
+        "Icon": "protalturret",
+        "License": "GPL-2.0-or-later",
+        "Authors": [
+            {"Name": "snail"},
+            {"Name": "monster under my bed"}
+        ],
+        "Version": "0.1"
+    },
+    "X-KDE-ParentApp": "org.kde.plasmashell",
+    "X-Plasma-API-Minimum-Version": "6.0"
+}
