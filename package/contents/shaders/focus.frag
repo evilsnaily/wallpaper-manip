@@ -18,17 +18,19 @@ layout(binding = 1) uniform sampler2D source;
 vec4 blur(int blurStrength);
 
 const float TAU = 6.2831853;
-float baseRadius = resolution.x / 4;
+float baseRadius = resolution.x / 10;
+float maxRadius = baseRadius + 200;
 float oscillationSize = 50;
-int blurStrength = 5;
+int blurStrength = 10;
 
 void main() {
     float t = time;
     
     vec4 pixel = texture(source, qt_TexCoord0);
+    vec4 newPixel = vec4(0);
 
     if (blurStrength != 0) {
-        pixel = blur(blurStrength);
+        newPixel = blur(blurStrength);
     }
 
     vec2 pixelPosition = vec2(qt_TexCoord0.x * resolution.x, qt_TexCoord0.y * resolution.y);
@@ -37,12 +39,9 @@ void main() {
     float yDiff = (mouse.y - pixelPosition.y);
     float distanceFromMouseToPixel = sqrt(xDiff * xDiff + yDiff * yDiff);
 
-    baseRadius += (sin(t/2) + sin(t) + sin(1.5*t) + 2*sin(t/10)) / 3;
 
-    // float intensityPerPixel = blurRadius;
-    // if (distanceFromMouseToPixel <= baseRadius) {
-    //     intensityPerPixel += sin(TAU/4 + TAU/4 / baseRadius * distanceFromMouseToPixel);
-    // } 
+    float intensityPerPixel = clamp((distanceFromMouseToPixel - baseRadius) / (maxRadius - baseRadius), 0, 1);
+    pixel = mix(pixel, newPixel, intensityPerPixel);
 
     fragColor = vec4(pixel.rgb, pixel.a) * qt_Opacity;
 }
